@@ -8,6 +8,7 @@
     "correctness": "error"
   },
   "rules": {
-    "eslint/no-unused-vars": "error"
+    "eslint/no-unused-vars": "error",
+    "no-console": "warn"
   }
 }
