@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"home-dashboard/handlers"
 	"log"
 	"net/http"
 
@@ -9,17 +9,16 @@ import (
 )
 
 func main() {
-	r := gin.Default()
+	router := gin.Default()
 
-	api := r.Group("/api")
-
+	api := router.Group("/api")
 	api.GET("/health", health)
 
-	if err := r.Run(":5000"); err != nil {
+	handlers.RegisterStatsHandler(api.Group("/stats"))
+
+	if err := router.Run(":5000"); err != nil {
 		log.Fatal(err)
 	}
-
-	fmt.Println("Server Started")
 }
 
 func health(c *gin.Context) {
