@@ -28,7 +28,7 @@ func RegisterStatsHandler(rg *gin.RouterGroup) {
 	rg.GET("processor", process)
 	rg.GET("memory", memory)
 	rg.GET("disk", disk)
-	rg.GET("network", network)
+	rg.GET("net", network)
 }
 
 func memory(c *gin.Context) {
@@ -44,15 +44,15 @@ func memory(c *gin.Context) {
 }
 
 func process(c *gin.Context) {
-	m, err := stats.GetProcess()
+	p, err := stats.GetProcess()
 
 	if err != nil {
 		log.Println("memory stats:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not read memory"})
+		fail(c, http.StatusInternalServerError, "could not read Process")
 		return
 	}
 
-	c.JSON(http.StatusOK, m)
+	ok(c, p)
 }
 
 func disk(c *gin.Context) {
@@ -68,13 +68,13 @@ func disk(c *gin.Context) {
 }
 
 func network(c *gin.Context) {
-	m, err := stats.GetNetwork()
+	n, err := stats.GetNetwork()
 
 	if err != nil {
 		log.Println("memory stats:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not read memory"})
+		fail(c, http.StatusInternalServerError, "could not read Network")
 		return
 	}
 
-	c.JSON(http.StatusOK, m)
+	ok(c, n)
 }
