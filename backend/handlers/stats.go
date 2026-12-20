@@ -56,15 +56,15 @@ func process(c *gin.Context) {
 }
 
 func disk(c *gin.Context) {
-	m, err := stats.GetDisk()
+	d, err := stats.GetDisk()
 
 	if err != nil {
-		log.Println("memory stats:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not read memory"})
+		log.Println("disk stats:", err)
+		fail(c, http.StatusInternalServerError, "Could Not Read Disk")
 		return
 	}
 
-	c.JSON(http.StatusOK, m)
+	ok(c, d)
 }
 
 func network(c *gin.Context) {
