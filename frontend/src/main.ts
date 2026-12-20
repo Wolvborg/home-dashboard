@@ -1,10 +1,26 @@
 import { createApp } from 'vue';
-import { createPinia } from 'pinia';
-
 import App from './App.vue';
+import ui from '@nuxt/ui/vue-plugin'
+import { createRouter, createWebHistory } from 'vue-router'
 
-const app = createApp(App);
+//CSS 
+import './assets/style/main.css'
+import Stats from '@/views/Stats.vue';
 
-app.use(createPinia());
+const router = createRouter({
+  routes: [
+    {
+        
+            path: '/', redirect: '/stats'
+    },
+    {
+        path: '/stats',
+        name: 'Stats',
+        component: Stats,
 
-app.mount('#app');
+    }
+  ],
+  history: createWebHistory()
+})
+
+createApp(App).use(router).use(ui).mount('#app');

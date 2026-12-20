@@ -8,6 +8,11 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
+    "paths": {
+      "#build/ui": [
+        "./node_modules/.nuxt-ui/ui"
+      ]
+    },
 
     // Include Node.js types and avoid accidentally including other `@types/*` packages.
     "types": ["node"],

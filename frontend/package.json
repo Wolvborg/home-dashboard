@@ -11,13 +11,16 @@
     "type-check": "vue-tsc --build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "format": "oxfmt src/"
+    "format": "oxfmt ."
   },
   "dependencies": {
-    "pinia": "^4.1.0",
-    "vue": "^3.5.47"
+    "@nuxt/ui": "^4.13.3",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/node26": "^26.0.2",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
