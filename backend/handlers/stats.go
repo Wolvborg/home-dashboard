@@ -25,7 +25,7 @@ func fail(context *gin.Context, status int, message string) {
 }
 
 func RegisterStatsHandler(rg *gin.RouterGroup) {
-	rg.GET("processor", process)
+	rg.GET("processes", process)
 	rg.GET("memory", memory)
 	rg.GET("disk", disk)
 	rg.GET("net", network)
@@ -44,7 +44,7 @@ func memory(c *gin.Context) {
 }
 
 func process(c *gin.Context) {
-	p, err := stats.GetProcess()
+	p, err := stats.GetProcesses()
 
 	if err != nil {
 		log.Println("memory stats:", err)

@@ -1,7 +1,6 @@
 package stats
 
 import (
-	"fmt"
 	"os"
 	"os/exec"
 	"strings"
@@ -54,20 +53,7 @@ func GetNetwork() ([]Network, error) {
 		networks = append(networks, n)
 	}
 
-	fmt.Println(networks)
 	return networks, nil
-}
-
-func counters() (map[string]net.IOCountersStat, error) {
-	list, err := net.IOCounters(true)
-	if err != nil {
-		return nil, err
-	}
-	m := map[string]net.IOCountersStat{}
-	for _, c := range list {
-		m[c.Name] = c
-	}
-	return m, nil
 }
 
 // Linux describes each interface as files under /sys/class/net/<name>/
@@ -102,11 +88,4 @@ func wifiSSID(name string) string {
 func exists(path string) bool {
 	_, err := os.Stat(path)
 	return err == nil
-}
-
-func mbps(before, after uint64, secs float64) float64 {
-	if after < before {
-		return 0
-	}
-	return round2(float64(after-before) * 8 / secs / 1_000_000)
 }
