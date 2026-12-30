@@ -4,6 +4,7 @@ import (
 	"home-dashboard/internal/stats"
 	"log"
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -25,10 +26,51 @@ func fail(context *gin.Context, status int, message string) {
 }
 
 func RegisterStatsHandler(rg *gin.RouterGroup) {
-	rg.GET("processes", process)
-	rg.GET("memory", memory)
+	// rg.GET("processes", process)
+	// rg.GET("memory", memory)
 	rg.GET("disk", disk)
-	rg.GET("net", network)
+	// rg.GET("net", network)
+	rg.GET("stream", StreamStats)
+}
+
+func StreamStats(c *gin.Context) {
+	c.Header("Content-Type", "text/event-stream")
+	c.Header("Cache-Control", "no-cache")
+
+	ticker := time.NewTicker(2 * time.Second)
+	defer ticker.Stop()
+
+	ctx := c.Request.Context()
+
+	for {
+		select {
+		case <-ctx.Done(): // browser closed the tab or connection
+			return
+		case <-ticker.C: // every 2 seconds
+			m, err := stats.GetMemory()
+			if err != nil {
+				c.SSEvent("error", gin.H{"message": "could not read memory"})
+			} else {
+				c.SSEvent("memory", m)
+			}
+
+			p, err := stats.GetProcesses()
+			if err != nil {
+				c.SSEvent("error", gin.H{"message": "could not read process"})
+			} else {
+				c.SSEvent("process", p)
+			}
+
+			n, err := stats.GetNetwork()
+			if err != nil {
+				c.SSEvent("error", gin.H{"message": "could not read network"})
+			} else {
+				c.SSEvent("network", n)
+			}
+
+			c.Writer.Flush()
+		}
+	}
 }
 
 func memory(c *gin.Context) {
