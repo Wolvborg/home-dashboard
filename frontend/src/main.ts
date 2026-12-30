@@ -1,11 +1,12 @@
 import { createApp } from 'vue';
-import App from './App.vue';
-import ui from '@nuxt/ui/vue-plugin';
 import { createRouter, createWebHistory } from 'vue-router';
+
+// Componenets
+import App from './App.vue';
+import Stats from '@/views/Stats.vue';
 
 //CSS
 import './assets/style/main.css';
-import Stats from '@/views/Stats.vue';
 
 const router = createRouter({
   routes: [
@@ -18,8 +19,13 @@ const router = createRouter({
       name: 'Stats',
       component: Stats,
     },
+    {
+      path: '/sensors',
+      name: 'Sensors',
+      component: () => import('@/views/Sensors.vue'),
+    },
   ],
   history: createWebHistory(),
 });
 
-createApp(App).use(router).use(ui).mount('#app');
+createApp(App).use(router).mount('#app');

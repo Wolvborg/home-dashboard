@@ -1,2 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+
 @import 'tailwindcss';
-@import '@nuxt/ui';
+
+/* dark: follows the .dark class instead of only the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-main: 'Orbitron', sans-serif;
+
+  --color-primary-50: #f2fcdc;
+  --color-primary-100: #e6f4c5;
+  --color-primary-200: #d1e7a1;
+  --color-primary-300: #b8d778;
+  --color-primary-400: #9cc34a;
+  --color-primary-500: #7dab12;
+  --color-primary-600: #629100;
+  --color-primary-700: #497900;
+  --color-primary-800: #326100;
+  --color-primary-900: #204c00;
+  --color-primary-950: #093000;
+
+  --color-secondary-50: #f6f9e8;
+  --color-secondary-100: #ebf0d9;
+  --color-secondary-200: #dae0c2;
+  --color-secondary-300: #c5cea6;
+  --color-secondary-400: #adb988;
+  --color-secondary-500: #92a268;
+  --color-secondary-600: #768947;
+  --color-secondary-700: #5d732a;
+  --color-secondary-800: #445c0a;
+  --color-secondary-900: #314900;
+  --color-secondary-950: #182e00;
+}
+
+:root {
+  --background: var(--color-secondary-50);
+  --surface: #ffffff;
+  --foreground: var(--color-secondary-950);
+  --muted: var(--color-secondary-600);
+  --border: var(--color-secondary-200);
+
+  --primary: var(--color-primary-500);
+  --primary-hover: var(--color-primary-600);
+  --primary-foreground: var(--color-secondary-950);
+
+  --secondary: var(--color-secondary-800);
+  --secondary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #10150a;
+  --surface: #1a2111;
+  --foreground: var(--color-secondary-50);
+  --muted: var(--color-secondary-400);
+  --border: #2c3620;
+
+  --primary: var(--color-primary-500);
+  --primary-hover: var(--color-primary-400);
+  --primary-foreground: var(--color-secondary-950);
+
+  --secondary: var(--color-secondary-300);
+  --secondary-foreground: var(--color-secondary-950);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+}
