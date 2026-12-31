@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useEventStream } from '@/composables/useEventStream';
 import type { Memory } from '@/types/stats';
 import { toGb } from '@/utils/conversion';
+import ProgressBar from '@/components/unit/ProgressBar.vue';
 
 const { data: memory, status, error } = useEventStream<Memory>('/api/stats/stream', 'memory');
 
-console.log(memory.value);
+const memoryAvailable = computed<number>(() => {
+  if (!memory.value?.total || !memory.value?.used) return 0;
+  return memory.value?.total - memory.value?.used;
+});
+
+const memoryPercentage = computed(() => memory?.value?.percent ?? 0);
 </script>
 
 <template>
@@ -55,29 +62,31 @@ console.log(memory.value);
 
       <div class="flex items-baseline gap-2">
         <span class="text-3xl font-semibold tabular-nums">{{ toGb(memory?.used) }}</span>
-        <span class="text-sm text-muted">of {{toGb(memory?.total)}} GB used</span>
+        <span class="text-sm text-muted">of {{ toGb(memory?.total) }} GB used</span>
       </div>
 
-      <div class="mt-3 h-2 overflow-hidden rounded-full bg-border">
-        <div class="h-full  rounded-full bg-primary" :class="`w-[${memory?.percent.toPrecision(2)}%]`"></div>
+      <div class="mt-3">
+        <ProgressBar :percentage="memoryPercentage" />
       </div>
 
       <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
         <div>
           <dt class="text-muted">Available</dt>
-          <dd class="font-medium tabular-nums">{{toGb(memory?.total - memory?.used)}} GB</dd>
+          <dd class="font-medium tabular-nums">{{ toGb(memoryAvailable) }} GB</dd>
         </div>
         <div>
           <dt class="text-muted">Used</dt>
-          <dd class="font-medium tabular-nums">{{memory?.percent.toPrecision(3)}}%</dd>
+          <dd class="font-medium tabular-nums">{{ memory?.percent.toPrecision(3) }}%</dd>
         </div>
         <div>
           <dt class="text-muted">Swap</dt>
-          <dd class="font-medium tabular-nums">{{toGb(memory?.swap?.used)}} / {{toGb(memory?.swap?.total)}} GB</dd>
+          <dd class="font-medium tabular-nums">
+            {{ toGb(memory?.swap?.used) }} / {{ toGb(memory?.swap?.total) }} GB
+          </dd>
         </div>
         <div>
           <dt class="text-muted">Cached</dt>
-          <dd class="font-medium tabular-nums">{{toGb(memory?.cached)}} GB</dd>
+          <dd class="font-medium tabular-nums">{{ toGb(memory?.cached) }} GB</dd>
         </div>
       </dl>
     </section>

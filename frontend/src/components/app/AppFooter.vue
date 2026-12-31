@@ -6,7 +6,6 @@ async function getStats() {
   try {
     const response = await fetch('/api/health');
     data.value = await response.json();
-    console.log(data.value);
   } catch (error) {
     console.error(error);
 
